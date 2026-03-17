@@ -1,0 +1,12 @@
+# 评估工作空间（不提交）
+plan-mode-workspace/
+
+# 临时文件
+*.tmp
+*.log
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo

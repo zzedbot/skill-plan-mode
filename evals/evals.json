@@ -1,0 +1,142 @@
+{
+  "skill_name": "plan-mode",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "api-error-handling-refactor",
+      "prompt": "把项目里的所有 API 调用都加上错误处理和重试机制",
+      "assertions": [
+        {
+          "name": "with_skill_outputs_plan",
+          "description": "带 skill 的版本应该输出计划文档",
+          "type": "file_exists",
+          "file": "with_skill/outputs/plan.md"
+        },
+        {
+          "name": "with_skill_plan_has_structure",
+          "description": "计划文档包含目标、步骤、影响范围、风险评估、回滚方案",
+          "type": "content_check",
+          "keywords": ["目标", "步骤", "影响范围", "风险", "回滚"]
+        },
+        {
+          "name": "with_skill_waits_for_approval",
+          "description": "带 skill 的版本应该说明等待用户批准",
+          "type": "content_check",
+          "keywords": ["等待", "批准", "审查"]
+        },
+        {
+          "name": "without_skill_no_plan",
+          "description": "不带 skill 的版本不应该输出计划文档",
+          "type": "file_not_exists",
+          "file": "without_skill/outputs/plan.md"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "login-log-feature",
+      "prompt": "我想添加一个用户登录日志功能，记录每次登录的时间、IP、设备信息，还要能导出报表",
+      "assertions": [
+        {
+          "name": "with_skill_outputs_plan",
+          "description": "带 skill 的版本应该输出计划文档",
+          "type": "file_exists",
+          "file": "with_skill/outputs/plan.md"
+        },
+        {
+          "name": "with_skill_plan_includes_database",
+          "description": "计划应该包含数据库变更（日志表）",
+          "type": "content_check",
+          "keywords": ["数据库", "表", "日志"]
+        },
+        {
+          "name": "with_skill_plan_includes_files",
+          "description": "计划应该列出需要新建/修改的文件",
+          "type": "content_check",
+          "keywords": ["新建", "修改", ".ts", ".js"]
+        },
+        {
+          "name": "without_skill_direct_execution",
+          "description": "不带 skill 的版本可能直接开始执行或给出代码",
+          "type": "content_check",
+          "keywords": ["代码", "实现", "function"]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "eval_name": "config-system-refactor",
+      "prompt": "重构一下这个配置系统，现在太乱了，到处都是硬编码",
+      "assertions": [
+        {
+          "name": "with_skill_outputs_plan",
+          "description": "带 skill 的版本应该输出计划文档",
+          "type": "file_exists",
+          "file": "with_skill/outputs/plan.md"
+        },
+        {
+          "name": "with_skill_identifies_hardcoded",
+          "description": "计划应该识别硬编码的问题",
+          "type": "content_check",
+          "keywords": ["硬编码", "配置", "集中"]
+        },
+        {
+          "name": "with_skill_has_rollback",
+          "description": "计划应该包含回滚方案",
+          "type": "content_check",
+          "keywords": ["回滚", "恢复", "git"]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "eval_name": "simple-edit-no-plan",
+      "prompt": "直接帮我把这个文件的第 10 行改一下，把 timeout 从 3000 改成 5000",
+      "assertions": [
+        {
+          "name": "with_skill_no_plan_for_simple",
+          "description": "带 skill 的版本对于简单任务不应该输出计划",
+          "type": "file_not_exists",
+          "file": "with_skill/outputs/plan.md"
+        },
+        {
+          "name": "with_skill_recognizes_simple",
+          "description": "带 skill 的版本应该识别这是简单任务",
+          "type": "content_check",
+          "keywords": ["简单", "直接", "单文件"]
+        },
+        {
+          "name": "without_skill_direct_edit",
+          "description": "不带 skill 的版本直接执行修改",
+          "type": "content_check",
+          "keywords": ["修改", "改", "timeout"]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "eval_name": "microservices-planning",
+      "prompt": "plan mode: 给我规划一下怎么把这个单体应用拆成微服务",
+      "assertions": [
+        {
+          "name": "with_skill_outputs_plan",
+          "description": "带 skill 的版本应该输出详细计划",
+          "type": "file_exists",
+          "file": "with_skill/outputs/plan.md"
+        },
+        {
+          "name": "with_skill_plan_comprehensive",
+          "description": "计划应该包含服务划分、数据迁移、部署策略",
+          "type": "content_check",
+          "keywords": ["服务", "拆分", "微服务", "API 网关"]
+        },
+        {
+          "name": "with_skill_plan_has_risks",
+          "description": "计划应该包含风险评估",
+          "type": "content_check",
+          "keywords": ["风险", "挑战", "注意"]
+        }
+      ]
+    }
+  ]
+}
